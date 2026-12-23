@@ -20,12 +20,13 @@ WABridge::WABridge(QObject *parent) : QObject(parent)
 
     reloadAccessKey();
 
-    // Her 1.5 saniyede bir sadece ~30 baytlik /api/updates kontrolu yap
-    QTimer *pollTimer = new QTimer(this);
-    pollTimer->setInterval(1500);
-    connect(pollTimer, SIGNAL(timeout()), this, SLOT(fetchStatuses()));
-    pollTimer->start();
+    m_isBackground = false;
+    m_pollTimer = new QTimer(this);
+    m_pollTimer->setInterval(1500);
+    connect(m_pollTimer, SIGNAL(timeout()), this, SLOT(fetchStatuses()));
+    m_pollTimer->start();
 }
+
 
 void WABridge::reloadAccessKey()
 {
@@ -182,11 +183,14 @@ void WABridge::onStatusesReply()
                 int newSeq = rx.cap(1).toInt();
                 if (s_lastSeq != -1 && newSeq != s_lastSeq) {
                     s_lastSeq = newSeq;
-                    if (s_isInChatView && !m_activeChatJid.isEmpty()) {
-                        fetchMessages(m_activeChatJid);
-                    } else {
-                        fetchChats();
-                    }
+                    if (m_isBackground) {
+			emit newMessageArrived("Nokia WA", "Yeni bir WhatsApp mesajiniz var");
+		    } else if (s_isInChatView && !m_activeChatJid.isEmpty()) {
+   			fetchMessages(m_activeChatJid);
+		    } else {
+    		  	fetchChats();
+		    }
+
                 } else {
                     s_lastSeq = newSeq;
                 }
@@ -222,4 +226,10 @@ void WABridge::onSendReply()
     bool ok = (reply->error() == QNetworkReply::NoError);
     emit messageSent(ok);
     reply->deleteLater();
+}
+void WABridge::setBackgroundMode(bool inBackground)
+{
+    m_isBackground = inBackground;
+    // Arka planda 8 saniyede bir, on planda 1.5 saniyede bir kontrol et
+    m_pollTimer->setInterval(inBackground ? 8000 : 1500);
 }

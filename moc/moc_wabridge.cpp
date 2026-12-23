@@ -1,7 +1,7 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'wabridge.h'
 **
-** Created: Fri 4. Dec 23:39:33 2026
+** Created: Wed 23. Dec 20:15:32 2026
 **      by: The Qt Meta Object Compiler version 62 (Qt 4.7.4)
 **
 ** WARNING! All changes made in this file will be lost!
@@ -23,12 +23,12 @@ static const uint qt_meta_data_WABridge[] = {
        5,       // revision
        0,       // classname
        0,    0, // classinfo
-      15,   14, // methods
-       2,   89, // properties
+      17,   14, // methods
+       2,   99, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       6,       // signalCount
+       7,       // signalCount
 
  // signals: signature, parameters, type, tag, flags
       10,    9,    9,    9, 0x05,
@@ -37,21 +37,23 @@ static const uint qt_meta_data_WABridge[] = {
       82,   48,    9,    9, 0x05,
      108,   48,    9,    9, 0x05,
      142,  134,    9,    9, 0x05,
+     172,  160,    9,    9, 0x05,
 
  // slots: signature, parameters, type, tag, flags
-     160,    9,    9,    9, 0x0a,
-     178,    9,    9,    9, 0x0a,
-     195,  191,    9,    9, 0x0a,
-     218,    9,    9,    9, 0x0a,
-     243,  234,    9,    9, 0x0a,
-     272,    9,    9,    9, 0x08,
-     287,    9,    9,    9, 0x08,
-     305,    9,    9,    9, 0x08,
-     323,    9,    9,    9, 0x08,
+     207,    9,    9,    9, 0x0a,
+     225,    9,    9,    9, 0x0a,
+     242,  238,    9,    9, 0x0a,
+     265,    9,    9,    9, 0x0a,
+     290,  281,    9,    9, 0x0a,
+     332,  319,    9,    9, 0x0a,
+     356,    9,    9,    9, 0x08,
+     371,    9,    9,    9, 0x08,
+     389,    9,    9,    9, 0x08,
+     407,    9,    9,    9, 0x08,
 
  // properties: name, type, flags
-     345,  337, 0x0a495103,
-     355,  337, 0x0a495001,
+     429,  421, 0x0a495103,
+     439,  421, 0x0a495001,
 
  // properties: notify_signal_id
        0,
@@ -65,10 +67,12 @@ static const char qt_meta_stringdata_WABridge[] = {
     "accessKeyChanged()\0jsonString\0"
     "chatsReceived(QString)\0messagesReceived(QString)\0"
     "statusesReceived(QString)\0success\0"
-    "messageSent(bool)\0reloadAccessKey()\0"
-    "fetchChats()\0jid\0fetchMessages(QString)\0"
-    "fetchStatuses()\0jid,text\0"
-    "sendMessage(QString,QString)\0"
+    "messageSent(bool)\0sender,text\0"
+    "newMessageArrived(QString,QString)\0"
+    "reloadAccessKey()\0fetchChats()\0jid\0"
+    "fetchMessages(QString)\0fetchStatuses()\0"
+    "jid,text\0sendMessage(QString,QString)\0"
+    "inBackground\0setBackgroundMode(bool)\0"
     "onChatsReply()\0onMessagesReply()\0"
     "onStatusesReply()\0onSendReply()\0QString\0"
     "serverUrl\0accessKey\0"
@@ -109,18 +113,20 @@ int WABridge::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
         case 3: messagesReceived((*reinterpret_cast< const QString(*)>(_a[1]))); break;
         case 4: statusesReceived((*reinterpret_cast< const QString(*)>(_a[1]))); break;
         case 5: messageSent((*reinterpret_cast< bool(*)>(_a[1]))); break;
-        case 6: reloadAccessKey(); break;
-        case 7: fetchChats(); break;
-        case 8: fetchMessages((*reinterpret_cast< const QString(*)>(_a[1]))); break;
-        case 9: fetchStatuses(); break;
-        case 10: sendMessage((*reinterpret_cast< const QString(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2]))); break;
-        case 11: onChatsReply(); break;
-        case 12: onMessagesReply(); break;
-        case 13: onStatusesReply(); break;
-        case 14: onSendReply(); break;
+        case 6: newMessageArrived((*reinterpret_cast< const QString(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2]))); break;
+        case 7: reloadAccessKey(); break;
+        case 8: fetchChats(); break;
+        case 9: fetchMessages((*reinterpret_cast< const QString(*)>(_a[1]))); break;
+        case 10: fetchStatuses(); break;
+        case 11: sendMessage((*reinterpret_cast< const QString(*)>(_a[1])),(*reinterpret_cast< const QString(*)>(_a[2]))); break;
+        case 12: setBackgroundMode((*reinterpret_cast< bool(*)>(_a[1]))); break;
+        case 13: onChatsReply(); break;
+        case 14: onMessagesReply(); break;
+        case 15: onStatusesReply(); break;
+        case 16: onSendReply(); break;
         default: ;
         }
-        _id -= 15;
+        _id -= 17;
     }
 #ifndef QT_NO_PROPERTIES
       else if (_c == QMetaObject::ReadProperty) {
@@ -191,5 +197,12 @@ void WABridge::messageSent(bool _t1)
 {
     void *_a[] = { 0, const_cast<void*>(reinterpret_cast<const void*>(&_t1)) };
     QMetaObject::activate(this, &staticMetaObject, 5, _a);
+}
+
+// SIGNAL 6
+void WABridge::newMessageArrived(const QString & _t1, const QString & _t2)
+{
+    void *_a[] = { 0, const_cast<void*>(reinterpret_cast<const void*>(&_t1)), const_cast<void*>(reinterpret_cast<const void*>(&_t2)) };
+    QMetaObject::activate(this, &staticMetaObject, 6, _a);
 }
 QT_END_MOC_NAMESPACE

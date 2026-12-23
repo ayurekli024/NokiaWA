@@ -6,6 +6,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QString>
+#include <QTimer>
 
 class WABridge : public QObject
 {
@@ -26,6 +27,7 @@ public slots:
     void fetchMessages(const QString &jid);
     void fetchStatuses();
     void sendMessage(const QString &jid, const QString &text);
+    void setBackgroundMode(bool inBackground);
 
 signals:
     void serverUrlChanged();
@@ -34,6 +36,7 @@ signals:
     void messagesReceived(const QString &jsonString);
     void statusesReceived(const QString &jsonString);
     void messageSent(bool success);
+    void newMessageArrived(const QString &sender, const QString &text);
 
 private slots:
     void onChatsReply();
@@ -48,6 +51,8 @@ private:
     QString m_serverUrl;
     QString m_accessKey;
     QString m_activeChatJid;
+    QTimer *m_pollTimer;
+    bool m_isBackground;
 };
 
 #endif // WABRIDGE_H

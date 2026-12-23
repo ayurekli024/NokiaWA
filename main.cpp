@@ -3,13 +3,40 @@
 #include <QtDeclarative/QDeclarativeContext>
 #include <QFile>
 #include <QTextStream>
+#include <QEvent>
 #include "wabridge.h"
+#include "notificationmanager.h"
+
+class AppStateWatcher : public QObject
+{
+    Q_OBJECT
+public:
+    AppStateWatcher(WABridge *bridge, NotificationManager *notif, QObject *parent = 0)
+        : QObject(parent), m_bridge(bridge), m_notif(notif) {}
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)
+    {
+        if (event->type() == QEvent::ApplicationDeactivate) {
+            m_bridge->setBackgroundMode(true);
+        } else if (event->type() == QEvent::ApplicationActivate) {
+            m_bridge->setBackgroundMode(false);
+            m_notif->clearNotifications();
+            m_bridge->fetchChats();
+        }
+        return QObject::eventFilter(obj, event);
+    }
+
+private:
+    WABridge *m_bridge;
+    NotificationManager *m_notif;
+};
 
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     app.setApplicationName("Nokia WA");
-    app.setApplicationVersion("1.2");
+    app.setApplicationVersion("1.3");
     app.setOrganizationName("KarSoft");
 
     QString qmlCode =
@@ -22,7 +49,7 @@ int main(int argc, char *argv[])
 "    showStatusBar: true\n"
 "    showToolBar: !inputContext.visible\n"
 "\n"
-"    property string appVersion: \"1.2\"\n"
+"    property string appVersion: \"1.3\"\n"
 "    property string activeTab: \"chats\"\n"
 "    property string currentJid: \"\"\n"
 "    property string currentTitle: \"\"\n"
@@ -650,6 +677,14 @@ int main(int argc, char *argv[])
     }
 
     WABridge waBridge;
+    NotificationManager notifManager;
+
+    QObject::connect(&waBridge, SIGNAL(newMessageArrived(QString, QString)),
+                     &notifManager, SLOT(showMessageNotification(QString, QString)));
+
+    AppStateWatcher watcher(&waBridge, &notifManager);
+    app.installEventFilter(&watcher);
+
     QDeclarativeView view;
     view.rootContext()->setContextProperty("waBridge", &waBridge);
     view.setSource(QUrl::fromLocalFile(tempQml));
@@ -664,3 +699,5 @@ int main(int argc, char *argv[])
 
     return app.exec();
 }
+
+#include "main.moc"
